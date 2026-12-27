@@ -2,45 +2,25 @@
 
 import React, { useState } from 'react';
 import { useApp } from '@/lib/store';
-import { api, MOCK_STATS } from '@/lib/api';
+import { MOCK_STATS } from '@/lib/api';
+import { LiveScan } from '@/components/review/LiveScan';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 import { CodeBlock } from '@/components/code/CodeBlock';
 import {
   GitPullRequest,
-  Play,
   CheckCircle2,
   FileCode,
-  Sparkles,
-  GitBranch,
   Flame,
 } from 'lucide-react';
-import { toast } from 'sonner';
 
 export default function ReviewsPage() {
   const { setIsBreakGlassModalOpen } = useApp();
-  const [selectedRepo, setSelectedRepo] = useState('acme/payments-service');
-  const [selectedBranch, setSelectedBranch] = useState('feature/idempotent-charges');
-  const [selectedModel] = useState('Google Gemini 3.7 Flash');
-  const [isRunningReview, setIsRunningReview] = useState(false);
   const [activeTab, setActiveTab] = useState<'findings' | 'diff' | 'graph'>('findings');
   const [activeFilter, setActiveFilter] = useState<'ALL' | 'CRITICAL' | 'HIGH' | 'MEDIUM'>('ALL');
 
-  const [reviewsList, setReviewsList] = useState(MOCK_STATS.recentReviews);
   const [findingsList] = useState(MOCK_STATS.recentFindings);
-
-  const handleTriggerReview = async () => {
-    setIsRunningReview(true);
-    toast.info(`Triggering Gemini 3.7 AST Review on ${selectedRepo}...`);
-
-    setTimeout(async () => {
-      const newReview = await api.runReviewSimulation(selectedRepo, selectedBranch, selectedModel);
-      setReviewsList((prev) => [newReview, ...prev]);
-      setIsRunningReview(false);
-      toast.success(`AI Code Review completed with verdict: ${newReview.verdict}`);
-    }, 1200);
-  };
 
   const filteredFindings = findingsList.filter(
     (f) => activeFilter === 'ALL' || f.severity === activeFilter
@@ -66,7 +46,7 @@ export async function verifyIncomingWebhook(signature: string, payload: Buffer):
             <span>PR Review & Security Scanner</span>
           </h1>
           <p className="mt-1 text-xs text-muted-foreground">
-            Continuous zero-trust AST parsing, Google Gemini 3.7 PR verification, and automated branch protection gates.
+            Secret detection, vulnerability rules and merge policies, checked before code reaches the main branch.
           </p>
         </div>
 
@@ -79,69 +59,12 @@ export async function verifyIncomingWebhook(signature: string, payload: Buffer):
           >
             Emergency Break-Glass
           </Button>
-          <Button
-            variant="primary"
-            size="sm"
-            isLoading={isRunningReview}
-            leftIcon={<Play className="w-3.5 h-3.5" />}
-            onClick={handleTriggerReview}
-          >
-            Run Review Now
-          </Button>
         </div>
       </div>
 
-      {/* Configuration Card */}
-      <Card className="p-4 space-y-3">
-        <div className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-          Live Review Configuration
-        </div>
+      <LiveScan />
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <div>
-            <label className="block text-xs font-medium text-foreground mb-1">
-              Repository Target
-            </label>
-            <select
-              value={selectedRepo}
-              onChange={(e) => setSelectedRepo(e.target.value)}
-              className="w-full px-3 py-1.5 rounded-lg bg-input border border-border focus:border-ring text-xs font-mono text-foreground outline-none transition-colors"
-            >
-              <option value="acme/payments-service">acme/payments-service (Primary API)</option>
-              <option value="acme/auth-gateway">acme/auth-gateway (OAuth & Zero-Trust)</option>
-              <option value="acme/customer-portal">acme/customer-portal (React 19 App)</option>
-            </select>
-          </div>
-
-          <div>
-            <label className="block text-xs font-medium text-foreground mb-1">
-              Source Branch / PR
-            </label>
-            <div className="relative">
-              <GitBranch className="w-3.5 h-3.5 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                value={selectedBranch}
-                onChange={(e) => setSelectedBranch(e.target.value)}
-                className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-input border border-border focus:border-ring text-xs font-mono text-foreground outline-none transition-colors"
-              />
-            </div>
-          </div>
-
-          <div>
-            <label className="block text-xs font-medium text-foreground mb-1">
-              AI Engine
-            </label>
-            <div className="flex items-center justify-between px-3 py-1.5 rounded-lg bg-input border border-border text-xs text-foreground font-mono">
-              <span className="flex items-center gap-1.5 text-primary font-semibold">
-                <Sparkles className="w-3 h-3" />
-                Google Gemini 3.7 Flash
-              </span>
-              <Badge variant="success" size="sm">Active</Badge>
-            </div>
-          </div>
-        </div>
-      </Card>
+      <h2 className="text-sm font-semibold text-foreground pt-2">Sample pull request</h2>
 
       {/* Tabs */}
       <div className="flex items-center justify-between border-b border-border/60 pb-px">
@@ -239,7 +162,7 @@ export async function verifyIncomingWebhook(signature: string, payload: Buffer):
                 <div className="p-2.5 rounded-lg bg-success/10 border border-success/20 text-xs text-success space-y-1">
                   <div className="font-semibold flex items-center gap-1.5 text-[11px]">
                     <CheckCircle2 className="w-3.5 h-3.5" />
-                    Suggested Fix (Gemini 3.7 Verified)
+                    Suggested fix
                   </div>
                   <div className="text-foreground leading-relaxed pl-5 font-mono text-[11px]">
                     {fnd.suggestedFix}

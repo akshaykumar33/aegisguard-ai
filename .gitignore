@@ -13,3 +13,5 @@ coverage/
 Thumbs.db
 *.tsbuildinfo
 infrastructure/docker/data/
+.vercel
+.env*

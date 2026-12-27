@@ -79,7 +79,7 @@ export function MobileDrawer() {
                 <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-primary text-white">
                   <ShieldCheck className="w-5 h-5" />
                 </div>
-                <span className="font-heading font-extrabold text-sm text-foreground">CodeGuard AI</span>
+                <span className="font-heading font-extrabold text-sm text-foreground">AegisGuard AI</span>
               </Link>
               <button
                 onClick={() => setIsMobileDrawerOpen(false)}

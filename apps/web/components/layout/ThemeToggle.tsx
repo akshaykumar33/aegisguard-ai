@@ -22,6 +22,7 @@ export function ThemeToggle() {
   }, []);
 
   const themes: { id: ThemeName; name: string; icon: React.ReactNode }[] = [
+    { id: 'clay', name: 'Soft Clay', icon: <Sun className="w-3.5 h-3.5 text-primary" /> },
     { id: 'dark', name: 'Dark Obsidian', icon: <Moon className="w-3.5 h-3.5 text-zinc-400" /> },
     { id: 'stripe', name: 'Stripe Pearl', icon: <Sun className="w-3.5 h-3.5 text-amber-500" /> },
     { id: 'amoled', name: 'AMOLED Midnight', icon: <Monitor className="w-3.5 h-3.5 text-zinc-300" /> },

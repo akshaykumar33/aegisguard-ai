@@ -19,7 +19,7 @@ const DEFAULT_PRESETS: CommandPreset[] = [
     command: 'codeguard review pr --number=142 --ai=gemini-3.7-flash',
     description: 'Trigger zero-trust AST parsing and AI code review on pull request #142',
     output: [
-      '⚡ CodeGuard CLI v1.4.0 [Enterprise Edition]',
+      '⚡ AegisGuard CLI v1.4.0 [Enterprise Edition]',
       '✓ Authenticated as elena@codeguard.dev (Pro Engineer)',
       '📦 Repository: acme/payments-service | PR #142 (branch: feature/idempotent-charges)',
       '',
@@ -62,7 +62,7 @@ const DEFAULT_PRESETS: CommandPreset[] = [
     command: 'codeguard scan --staged --deep-ast',
     description: 'Deep AST security scan on staged git changes before committing',
     output: [
-      '⚡ CodeGuard Local Scan Engine active',
+      '⚡ AegisGuard Local Scan Engine active',
       '→ Scanning 4 staged files in working directory...',
       '',
       '  ✓ packages/auth/src/token.ts [Clean - 0 warnings]',
@@ -86,7 +86,7 @@ const DEFAULT_PRESETS: CommandPreset[] = [
     command: 'codeguard policy check --branch=main',
     description: 'Verify branch protection policies and multi-approver requirements',
     output: [
-      '⚡ CodeGuard Policy Engine v1.4.0',
+      '⚡ AegisGuard Policy Engine v1.4.0',
       '→ Evaluating target branch: refs/heads/main',
       '',
       '  [Rule 1] Require Pull Request: ENFORCED ✓',
@@ -124,7 +124,7 @@ export function Terminal() {
         setDisplayedLines((prev) => [...prev, line]);
         if (index === preset.output.length - 1) {
           setIsRunning(false);
-          toast.success(`Executed: ${preset.name}`);
+          toast.success(`Played sample: ${preset.name}`);
         }
       }, (index + 1) * 60);
     });
@@ -184,7 +184,7 @@ export function Terminal() {
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
             </div>
             <span className="font-mono text-xs text-muted-foreground ml-2">
-              codeguard-cli v1.4.0
+              codeguard-cli v1.4.0 (sample output)
             </span>
           </div>
 
@@ -247,7 +247,7 @@ export function Terminal() {
         </div>
 
         {/* Terminal output */}
-        <div className="p-3.5 min-h-[220px] max-h-[360px] overflow-y-auto font-mono text-xs leading-relaxed bg-black/40 text-zinc-300">
+        <div tabIndex={0} role="region" aria-label="Terminal output" className="p-3.5 min-h-[220px] max-h-[360px] overflow-y-auto font-mono text-xs leading-relaxed bg-black/40 text-zinc-300">
           {activeTab === 'cli' && (
             <div className="space-y-1">
               {displayedLines.map((line, idx) => {
@@ -256,7 +256,7 @@ export function Terminal() {
                   lineClass = 'text-emerald-400 font-medium';
                 } else if (line.includes('BLOCKED') || line.includes('Critical') || line.includes('Leak')) {
                   lineClass = 'text-rose-400 font-medium';
-                } else if (line.includes('Stage') || line.includes('CodeGuard') || line.includes('⚡')) {
+                } else if (line.includes('Stage') || line.includes('AegisGuard') || line.includes('⚡')) {
                   lineClass = 'text-primary font-semibold';
                 } else if (line.includes('→')) {
                   lineClass = 'text-cyan-300';
@@ -271,7 +271,7 @@ export function Terminal() {
               {isRunning && (
                 <div className="flex items-center gap-2 text-primary font-medium animate-pulse pt-1">
                   <span className="inline-block w-1.5 h-3.5 bg-primary" />
-                  <span>Processing AST graph and AI verification...</span>
+                  <span>Playing sample output...</span>
                 </div>
               )}
             </div>

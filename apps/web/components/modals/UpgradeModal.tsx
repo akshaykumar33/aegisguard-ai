@@ -32,7 +32,7 @@ export function UpgradeModal() {
     <Modal
       isOpen={isUpgradeModalOpen}
       onClose={() => setIsUpgradeModalOpen(false)}
-      title="Choose Your CodeGuard AI Subscription"
+      title="Choose Your AegisGuard AI Subscription"
       description="Scale your engineering security and zero-trust code review with flexible monthly or annual billing."
       maxWidth="3xl"
     >

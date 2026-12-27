@@ -38,7 +38,7 @@ export function TicketModal() {
       isOpen={isTicketModalOpen}
       onClose={() => setIsTicketModalOpen(false)}
       title="Open Security Support Ticket"
-      description="Connect directly with CodeGuard security architects and platform engineers."
+      description="Connect directly with AegisGuard security architects and platform engineers."
       maxWidth="lg"
     >
       <form onSubmit={handleSubmit} className="space-y-4">

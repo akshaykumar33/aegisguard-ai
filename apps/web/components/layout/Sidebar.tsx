@@ -64,7 +64,7 @@ export function Sidebar() {
           </div>
           {!isSidebarCollapsed && (
             <div className="flex items-center gap-1.5 font-semibold text-xs tracking-tight text-foreground">
-              <span>CodeGuard</span>
+              <span>AegisGuard</span>
               <span className="text-[10px] px-1 py-0.2 rounded bg-muted text-muted-foreground font-mono">AI</span>
             </div>
           )}
@@ -83,7 +83,7 @@ export function Sidebar() {
       <div className="flex-1 overflow-y-auto py-3 px-2 space-y-5">
         <div>
           {!isSidebarCollapsed && (
-            <div className="px-2.5 mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/70">
+            <div className="px-2.5 mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
               Platform
             </div>
           )}
@@ -128,7 +128,7 @@ export function Sidebar() {
         {showAdmin && (
           <div>
             {!isSidebarCollapsed && (
-              <div className="px-2.5 mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/70 flex items-center justify-between">
+              <div className="px-2.5 mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground flex items-center justify-between">
                 <span>Super Admin</span>
               </div>
             )}

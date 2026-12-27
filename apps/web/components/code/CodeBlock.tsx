@@ -71,7 +71,7 @@ export function CodeBlock({
       </div>
 
       {/* Code content */}
-      <div className="p-4 overflow-x-auto font-mono leading-relaxed bg-[#0a0d14]">
+      <div tabIndex={0} role="region" aria-label="Code sample" className="p-4 overflow-x-auto font-mono leading-relaxed bg-[#0a0d14]">
         <table className="w-full border-collapse">
           <tbody>
             {lines.map((line, idx) => {

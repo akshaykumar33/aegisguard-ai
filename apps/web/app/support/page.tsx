@@ -22,7 +22,7 @@ export default function SupportPage() {
             <span>Customer Support & Security Helpdesk</span>
           </h1>
           <p className="mt-1 text-sm text-text-secondary">
-            Direct priority channel to CodeGuard security architects and platform engineering.
+            Direct priority channel to AegisGuard security architects and platform engineering.
           </p>
         </div>
 

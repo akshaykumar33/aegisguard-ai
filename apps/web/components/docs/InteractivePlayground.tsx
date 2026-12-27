@@ -150,6 +150,7 @@ export function InteractivePlayground() {
           </div>
 
           <textarea
+            aria-label="Code to check"
             value={code}
             onChange={(e) => setCode(e.target.value)}
             rows={10}
@@ -178,7 +179,7 @@ export function InteractivePlayground() {
               </div>
               <div className="p-2.5 rounded-lg bg-muted/40 border border-border/60 space-y-0.5">
                 <div className="text-[10px] text-muted-foreground">Threshold Status</div>
-                <div className={analysis.maxEntropy > 4.2 ? 'text-rose-400 font-bold text-sm' : 'text-emerald-400 font-bold text-sm'}>
+                <div className={analysis.maxEntropy > 4.2 ? 'text-destructive font-bold text-sm' : 'text-success font-bold text-sm'}>
                   {analysis.maxEntropy > 4.2 ? 'FAIL (>4.2)' : 'PASS (≤4.2)'}
                 </div>
               </div>
@@ -194,7 +195,7 @@ export function InteractivePlayground() {
                   {analysis.detectedVulnerabilities.map((vuln, idx) => (
                     <div
                       key={idx}
-                      className="p-2 rounded-lg bg-destructive/10 border border-destructive/25 text-rose-300 text-[11px] font-mono flex items-start gap-1.5"
+                      className="p-2 rounded-lg bg-destructive/10 border border-destructive/25 text-destructive text-[11px] font-mono flex items-start gap-1.5"
                     >
                       <ShieldAlert className="w-3.5 h-3.5 text-destructive shrink-0 mt-0.5" />
                       <span>{vuln}</span>

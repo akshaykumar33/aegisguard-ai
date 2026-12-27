@@ -12,9 +12,13 @@ import {
   PlanCatalogItem,
   AuditLogItem,
   DemoPersonaRole,
+  ScanResult,
 } from './types';
 
 const API_BASE = '/api/v1';
+
+/** Without a backend URL the console shows labelled sample data and makes no API calls. */
+export const IS_DEMO = !process.env.NEXT_PUBLIC_API_URL;
 
 // MOCK DATA STORE FOR INSTANT DEMO & RESILIENCE
 export const MOCK_STATS: DashboardStats = {
@@ -184,9 +188,9 @@ export const MOCK_BENEFITS: BenefitItem[] = [
 ];
 
 export const MOCK_INVOICES: InvoiceItem[] = [
-  { id: 'inv-001', invoiceNumber: 'INV-2026-0041', createdAt: '2026-08-01T00:00:00Z', amountDue: 2900, status: 'PAID', description: 'CodeGuard Pro Plan (Monthly Recurring)' },
-  { id: 'inv-002', invoiceNumber: 'INV-2026-0028', createdAt: '2026-07-01T00:00:00Z', amountDue: 2900, status: 'PAID', description: 'CodeGuard Pro Plan (Monthly Recurring)' },
-  { id: 'inv-003', invoiceNumber: 'INV-2026-0012', createdAt: '2026-06-01T00:00:00Z', amountDue: 2900, status: 'PAID', description: 'CodeGuard Pro Plan (Monthly Recurring)' },
+  { id: 'inv-001', invoiceNumber: 'INV-2026-0041', createdAt: '2026-08-01T00:00:00Z', amountDue: 2900, status: 'PAID', description: 'AegisGuard Pro Plan (Monthly Recurring)' },
+  { id: 'inv-002', invoiceNumber: 'INV-2026-0028', createdAt: '2026-07-01T00:00:00Z', amountDue: 2900, status: 'PAID', description: 'AegisGuard Pro Plan (Monthly Recurring)' },
+  { id: 'inv-003', invoiceNumber: 'INV-2026-0012', createdAt: '2026-06-01T00:00:00Z', amountDue: 2900, status: 'PAID', description: 'AegisGuard Pro Plan (Monthly Recurring)' },
 ];
 
 export const MOCK_MEMBERS: TeamMemberItem[] = [
@@ -210,7 +214,7 @@ export const MOCK_TICKETS: SupportTicketItem[] = [
 export const MOCK_CUSTOMERS: CustomerAdminItem[] = [
   { id: 'c-1', name: 'Acme Payments Corp', email: 'security@acmepayments.com', type: 'ORGANIZATION', activePlan: { name: 'Enterprise Security Suite', tier: 'ENTERPRISE', priceMonthly: 49900 }, status: 'ACTIVE', createdAt: '2026-01-10T00:00:00Z' },
   { id: 'c-2', name: 'Elena Rostova', email: 'elena@codeguard.dev', type: 'PROFESSIONAL', activePlan: { name: 'Pro Engineer', tier: 'PRO', priceMonthly: 2900 }, status: 'ACTIVE', createdAt: '2026-02-14T00:00:00Z' },
-  { id: 'c-3', name: 'Alex Rivera', email: 'alex@stanford.edu', type: 'INDIVIDUAL', activePlan: { name: 'Student Developer', tier: 'FREE', priceMonthly: 0 }, status: 'ACTIVE', createdAt: '2026-04-01T00:00:00Z' },
+  { id: 'c-3', name: 'Alex Rivera', email: 'alex@example.edu', type: 'INDIVIDUAL', activePlan: { name: 'Student Developer', tier: 'FREE', priceMonthly: 0 }, status: 'ACTIVE', createdAt: '2026-04-01T00:00:00Z' },
   { id: 'c-4', name: 'Vortex Cloud Robotics', email: 'devops@vortexrobotics.io', type: 'ORGANIZATION', activePlan: { name: 'Enterprise Security Suite', tier: 'ENTERPRISE', priceMonthly: 49900 }, status: 'TRIAL', createdAt: '2026-08-05T00:00:00Z' },
 ];
 
@@ -261,6 +265,7 @@ class ApiClient {
   }
 
   async getStats(): Promise<DashboardStats> {
+    if (IS_DEMO) return MOCK_STATS;
     try {
       const res = await fetch(`${API_BASE}/dashboard/stats`);
       if (res.ok) {
@@ -279,7 +284,7 @@ class ApiClient {
   }
 
   async switchPersona(role: DemoPersonaRole): Promise<{ token: string; user: any; plan: any }> {
-    try {
+    if (!IS_DEMO) try {
       const res = await fetch(`${API_BASE}/auth/demo-login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -295,7 +300,7 @@ class ApiClient {
     }
 
     const profiles: Record<DemoPersonaRole, any> = {
-      student: { name: 'Alex Rivera', email: 'alex@stanford.edu', plan: { name: 'Student Developer', tier: 'FREE', priceMonthly: 0 } },
+      student: { name: 'Alex Rivera', email: 'alex@example.edu', plan: { name: 'Student Developer', tier: 'FREE', priceMonthly: 0 } },
       pro: { name: 'Elena Rostova', email: 'elena@codeguard.dev', plan: { name: 'Pro Engineer', tier: 'PRO', priceMonthly: 2900 } },
       org: { name: 'Acme Payments Corp', email: 'security@acmepayments.com', plan: { name: 'Enterprise Organization', tier: 'ENTERPRISE', priceMonthly: 49900 } },
       admin: { name: 'Sarah Vance (Super Admin)', email: 'admin@codeguard.dev', plan: { name: 'Platform Admin', tier: 'ENTERPRISE', priceMonthly: 0 } },
@@ -308,22 +313,16 @@ class ApiClient {
     };
   }
 
-  async runReviewSimulation(repo: string, branch: string, model: string): Promise<ReviewRunItem> {
-    // Simulated live review run
-    return {
-      id: `rev-${Math.random().toString(36).substring(2, 9)}`,
-      repositoryName: repo,
-      pullRequestTitle: `Manual AI Verification on ${branch}`,
-      branch,
-      status: 'COMPLETED',
-      verdict: 'APPROVED',
-      summary: `Automated zero-trust code review completed using ${model}. AST parsed 14 files, 0 security secrets found, all branch policy rules satisfied.`,
-      executionTimeMs: 1180,
-      createdAt: new Date().toISOString(),
-      criticalCount: 0,
-      highCount: 0,
-      medCount: 0,
-    };
+  /** Runs the real scanner and policy rules on the server. Throws a readable message on failure. */
+  async scanCode(filePath: string, code: string): Promise<ScanResult> {
+    const res = await fetch('/api/scan', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ filePath, code }),
+    });
+    const data = await res.json().catch(() => null);
+    if (!res.ok || !data) throw new Error(data?.error ?? 'The scan failed. Try again.');
+    return data as ScanResult;
   }
 
   async requestBreakGlass(repoId: string, branch: string, reason: string): Promise<{ success: boolean; id: string }> {

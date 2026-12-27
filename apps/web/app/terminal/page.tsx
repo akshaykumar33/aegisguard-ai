@@ -7,7 +7,7 @@ import { CodeBlock } from '@/components/code/CodeBlock';
 import { Terminal as TerminalIcon, Download, Sparkles, Shield, Cpu } from 'lucide-react';
 
 export default function TerminalPage() {
-  const installSnippet = `# Install the CodeGuard CLI globally or locally in your repository
+  const installSnippet = `# Install the AegisGuard CLI globally or locally in your repository
 npm install -g @codeguard/cli
 
 # Login and authenticate with your account
@@ -26,7 +26,7 @@ codeguard scan --staged`;
             <span>Developer CLI & Interactive Terminal</span>
           </h1>
           <p className="mt-1 text-sm text-text-secondary">
-            Execute local zero-trust scans, simulate Gemini 3.7 PR reviews, and inspect raw AST CodeGraph payloads directly from the web or command line.
+            Sample output from the command line tool. To scan code for real, open PR Review.
           </p>
         </div>
       </div>
@@ -42,7 +42,7 @@ codeguard scan --staged`;
             <h3 className="text-base font-bold text-foreground font-heading">Local CLI Quickstart</h3>
           </div>
           <p className="text-xs text-text-secondary leading-relaxed">
-            Install the CodeGuard CLI to enforce git pre-commit hooks, block secret leaks before they leave your laptop, and automate local pull request verification.
+            Install the AegisGuard CLI to enforce git pre-commit hooks, block secret leaks before they leave your laptop, and automate local pull request verification.
           </p>
           <CodeBlock code={installSnippet} language="bash" filename="Terminal" showLineNumbers={false} />
         </Card>

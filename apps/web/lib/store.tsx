@@ -32,7 +32,7 @@ const PERSONA_PROFILES: Record<DemoPersonaRole, PersonaProfile> = {
   student: {
     role: 'student',
     name: 'Alex Rivera',
-    email: 'alex@stanford.edu',
+    email: 'alex@example.edu',
     planName: 'Student Developer',
     tier: 'FREE',
     avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
@@ -67,7 +67,7 @@ const PERSONA_PROFILES: Record<DemoPersonaRole, PersonaProfile> = {
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<ThemeName>('dark');
+  const [theme, setThemeState] = useState<ThemeName>('clay');
   const [accent, setAccentState] = useState<AccentColor>('indigo');
   const [personaRole, setPersonaRoleState] = useState<DemoPersonaRole>('pro');
   const [isCommandOpen, setIsCommandOpen] = useState(false);
@@ -80,7 +80,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   // Initialize theme and accent on mount
   useEffect(() => {
-    const savedTheme = (localStorage.getItem('codeguard_theme') as ThemeName) || 'dark';
+    const savedTheme = (localStorage.getItem('codeguard_theme') as ThemeName) || 'clay';
     const savedAccent = (localStorage.getItem('codeguard_accent') as AccentColor) || 'indigo';
     const savedRole = (localStorage.getItem('codeguard_role') as DemoPersonaRole) || 'pro';
     

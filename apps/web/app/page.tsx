@@ -19,7 +19,6 @@ import {
   GitPullRequest,
   CheckCircle2,
   Code2,
-  Sparkles,
 } from 'lucide-react';
 import { formatDateTime } from '@/lib/utils';
 
@@ -45,31 +44,26 @@ export default function DashboardPage() {
               <Badge variant="success" size="sm" dot>
                 {persona.planName.toUpperCase()} ACTIVE
               </Badge>
-              <span className="text-xs text-muted-foreground">•</span>
-              <span className="text-xs text-muted-foreground font-mono">AST & Secret Protection 100%</span>
             </div>
-            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
-              Welcome back, {persona.name.split(' ')[0]}
+            <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-foreground text-balance">
+              Catch leaked secrets before they merge
             </h1>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              CodeGuard AI reviewer is active across your repositories. Continuous zero-trust AST scanning, secret prevention, and Google Gemini 3.7 PR verification are currently running.
+            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+              Paste some code and the scanner points to every key, password and unsafe pattern, line by line.
             </p>
           </div>
 
           <div className="flex flex-col sm:items-end gap-2.5 shrink-0">
-            <div className="text-2xl font-bold text-foreground tracking-tight">
-              {persona.role === 'student' ? 'Free' : persona.role === 'org' ? '$499' : '$29'}
-              <span className="text-xs font-normal text-muted-foreground"> / mo</span>
-            </div>
             <div className="flex items-center gap-2">
-              <Button variant="primary" size="sm" onClick={() => setIsUpgradeModalOpen(true)}>
-                <Sparkles className="w-3.5 h-3.5 mr-1" /> Upgrade Plan
-              </Button>
-              <Link href="/billing">
-                <Button variant="outline" size="sm">
-                  Manage Billing
-                </Button>
+              <Link
+                href="/reviews"
+                className="inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground transition-transform active:scale-[0.98]"
+              >
+                <ShieldAlert className="h-4 w-4" aria-hidden="true" /> Scan some code
               </Link>
+              <Button variant="outline" size="lg" onClick={() => setIsUpgradeModalOpen(true)}>
+                See plans
+              </Button>
             </div>
           </div>
         </div>
@@ -245,12 +239,12 @@ export default function DashboardPage() {
                 key={fnd.id}
                 className="p-3 rounded-lg border border-border/60 bg-muted/20 hover:bg-muted/40 transition-colors space-y-1.5"
               >
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div className="flex min-w-0 items-start gap-2">
                     <Badge variant={fnd.severity === 'CRITICAL' ? 'danger' : fnd.severity === 'HIGH' ? 'warning' : 'secondary'} size="sm">
                       {fnd.severity}
                     </Badge>
-                    <span className="text-xs font-semibold text-foreground truncate">{fnd.title}</span>
+                    <span className="text-xs font-semibold text-foreground break-words min-w-0">{fnd.title}</span>
                   </div>
                   <span className="text-[10px] font-mono text-primary bg-primary/10 px-1.5 py-0.2 rounded border border-primary/20">
                     {fnd.tool}

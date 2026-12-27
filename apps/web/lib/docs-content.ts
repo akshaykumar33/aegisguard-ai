@@ -49,9 +49,9 @@ export const DOCS_DATA: DocSection[] = [
         id: 'overview',
         title: 'Platform Architecture',
         badge: 'v1.4.0',
-        summary: 'High-level architecture of CodeGuard AI, monorepo packages, and zero-trust AST verification engine.',
+        summary: 'High-level architecture of AegisGuard AI, monorepo packages, and zero-trust AST verification engine.',
         content: {
-          lead: 'CodeGuard AI is an enterprise-grade automated code review and security governance platform powered by zero-trust Abstract Syntax Tree (AST) parsing, CodeGraph symbol dependency tracing, and Google Gemini 3.7 Flash AI verification.',
+          lead: 'AegisGuard AI is an enterprise-grade automated code review and security governance platform powered by zero-trust Abstract Syntax Tree (AST) parsing, CodeGraph symbol dependency tracing, and Google Gemini 3.7 Flash AI verification.',
           overview: 'The platform operates as a distributed monorepo consisting of lightweight micro-workers, a central Fastify API control plane, a high-performance Next.js 15 web portal, and 12 modular TypeScript packages.',
           installCommand: {
             pnpm: 'pnpm add @codeguard/cli -g',
@@ -112,10 +112,10 @@ export async function handlePullRequestEvent(req: WebhookRequest) {
       {
         id: 'quickstart',
         title: 'Quickstart & Installation',
-        summary: 'Set up CodeGuard AI CLI, configure GitHub Webhooks, and run your first automated AST review in under 3 minutes.',
+        summary: 'Set up AegisGuard AI CLI, configure GitHub Webhooks, and run your first automated AST review in under 3 minutes.',
         content: {
-          lead: 'Get up and running with CodeGuard in your local terminal or CI/CD workflow.',
-          overview: 'CodeGuard CLI interacts with local git repositories, parses staged diffs, connects to the AI verification worker, and checks branch compliance policies.',
+          lead: 'Get up and running with AegisGuard in your local terminal or CI/CD workflow.',
+          overview: 'AegisGuard CLI interacts with local git repositories, parses staged diffs, connects to the AI verification worker, and checks branch compliance policies.',
           installCommand: {
             pnpm: 'pnpm add @codeguard/cli -D',
             npm: 'npm install @codeguard/cli --save-dev',
@@ -134,7 +134,7 @@ export async function handlePullRequestEvent(req: WebhookRequest) {
           ],
           codeExamples: [
             {
-              title: 'Initialize CodeGuard in a Repository',
+              title: 'Initialize AegisGuard in a Repository',
               description: 'Create codeguard.config.json and enable pre-commit security verification.',
               language: 'bash',
               filename: 'terminal',
@@ -267,7 +267,7 @@ console.log('Findings:', result.findings);
           keyConcepts: [
             {
               title: 'Structured JSON Schema Output',
-              description: 'Gemini 3.7 Flash is constrained to return typed JSON conforming to our strict CodeGuard Review Schema.',
+              description: 'Gemini 3.7 Flash is constrained to return typed JSON conforming to our strict AegisGuard Review Schema.',
             },
             {
               title: 'Contextual Symbol Pruning',
@@ -450,7 +450,7 @@ console.log('Violations:', decision.violations);
         badge: 'Developer Tool',
         summary: 'Command-line interface for local developer workflows, git hooks, CI/CD runners, and offline security scans.',
         content: {
-          lead: 'Bring CodeGuard directly into your terminal, pre-commit hooks, and CI/CD pipelines (GitHub Actions, GitLab CI, CircleCI).',
+          lead: 'Bring AegisGuard directly into your terminal, pre-commit hooks, and CI/CD pipelines (GitHub Actions, GitLab CI, CircleCI).',
           overview: 'Features interactive colorized terminal outputs, JSON formatters, and exit code handling suitable for automated scripts.',
           installCommand: {
             pnpm: 'pnpm add -g @codeguard/cli',
@@ -471,10 +471,10 @@ console.log('Violations:', decision.violations);
           codeExamples: [
             {
               title: 'GitHub Actions Workflow Example',
-              description: 'Run CodeGuard on every opened and synchronized pull request.',
+              description: 'Run AegisGuard on every opened and synchronized pull request.',
               language: 'yaml',
               filename: '.github/workflows/codeguard.yml',
-              code: `name: CodeGuard Security & AI Review
+              code: `name: AegisGuard Security & AI Review
 
 on:
   pull_request:
@@ -497,7 +497,7 @@ jobs:
           node-version: 20
           cache: 'pnpm'
 
-      - name: Run CodeGuard Review
+      - name: Run AegisGuard Review
         env:
           CODEGUARD_API_KEY: \${{ secrets.CODEGUARD_API_KEY }}
           GITHUB_TOKEN: \${{ secrets.GITHUB_TOKEN }}
@@ -516,10 +516,10 @@ jobs:
       {
         id: 'zero-trust-secrets',
         title: 'Zero-Trust Secret Prevention Guide',
-        summary: 'How CodeGuard detects, calculates entropy, and prevents leaks of API tokens, SSH keys, and cloud credentials.',
+        summary: 'How AegisGuard detects, calculates entropy, and prevents leaks of API tokens, SSH keys, and cloud credentials.',
         content: {
           lead: 'Learn how our dual Shannon Entropy and regex pattern scanner blocks secrets before they enter git history.',
-          overview: 'Traditional regex scanners miss novel tokens or generate noisy false positives. CodeGuard combines high-entropy mathematical analysis with AST node inspection to verify credentials with certainty.',
+          overview: 'Traditional regex scanners miss novel tokens or generate noisy false positives. AegisGuard combines high-entropy mathematical analysis with AST node inspection to verify credentials with certainty.',
           keyConcepts: [
             {
               title: 'Shannon Entropy Formula',
