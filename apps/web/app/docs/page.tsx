@@ -12,7 +12,6 @@ import {
   BookOpen,
   Search,
   ChevronRight,
-  ExternalLink,
   Layers,
   Sparkles,
   ArrowRight,
@@ -79,7 +78,7 @@ export default function DocsPage() {
             </div>
             <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground flex items-center gap-2">
               <BookOpen className="w-6 h-6 text-primary" />
-              <span>CodeGuard AI Developer Hub</span>
+              <span>AegisGuard AI Developer Hub</span>
             </h1>
             <p className="text-xs text-muted-foreground leading-relaxed">
               Explore comprehensive guides, package APIs, zero-trust AST scanning workflows, and integration recipes modeled after Socket.io, Sequelize, and Mintlify.
@@ -87,16 +86,6 @@ export default function DocsPage() {
           </div>
 
           <div className="flex items-center gap-2.5 shrink-0">
-            <a
-              href="http://localhost:3000/docs"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex"
-            >
-              <Button variant="outline" size="sm" rightIcon={<ExternalLink className="w-3 h-3" />}>
-                Swagger OpenAPI
-              </Button>
-            </a>
             <Link href="/terminal">
               <Button variant="primary" size="sm" rightIcon={<Zap className="w-3 h-3" />}>
                 Interactive CLI
@@ -296,7 +285,7 @@ export default function DocsPage() {
                               <td className="py-2 pr-4 text-primary">{param.type}</td>
                               <td className="py-2 pr-4">
                                 {param.required ? (
-                                  <span className="text-rose-400">Yes</span>
+                                  <span className="text-destructive">Yes</span>
                                 ) : (
                                   <span className="text-muted-foreground">Optional</span>
                                 )}
@@ -320,7 +309,7 @@ export default function DocsPage() {
 
           {/* Callout Notice */}
           <DocsCallout type="tip" title="Zero-Trust Monorepo Integration">
-            All CodeGuard packages are completely treeshakeable and run natively in Node.js 18+, Bun, Docker, and edge runtime environments.
+            All AegisGuard packages are completely treeshakeable and run natively in Node.js 18+, Bun, Docker, and edge runtime environments.
           </DocsCallout>
 
           {/* Pager Navigation (Prev / Next) */}

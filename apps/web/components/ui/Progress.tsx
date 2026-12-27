@@ -38,6 +38,7 @@ export function Progress({
     <div
       className={cn('w-full overflow-hidden rounded-full bg-muted border border-border/40', sizes[size], className)}
       role="progressbar"
+      aria-label={`${percentage}% used`}
       aria-valuenow={value}
       aria-valuemin={0}
       aria-valuemax={max}

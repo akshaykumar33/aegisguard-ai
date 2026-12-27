@@ -14,14 +14,13 @@ import { BreakGlassModal } from '@/components/modals/BreakGlassModal';
 import { Toaster } from 'sonner';
 
 export const metadata: Metadata = {
-  title: 'CodeGuard AI • Enterprise Code Review & Governance Platform',
-  description:
-    'Continuous zero-trust AST scanning, secret prevention, and Google Gemini 3.7 PR verification for modern engineering teams.',
+  title: 'AegisGuard | Code review and merge policies',
+  description: 'Find secrets and vulnerabilities in code before it is merged. Scan your own code in the browser.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="dark" className={`${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
+    <html lang="en" data-theme="clay" className={`${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
       <body className="font-sans antialiased bg-background text-foreground selection:bg-primary/25 selection:text-primary">
         <AppProvider>
           <div className="flex min-h-screen bg-background text-foreground">
@@ -32,6 +31,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <div className="flex flex-1 flex-col min-w-0">
               {/* Vercel-Style Sticky Navbar */}
               <Navbar />
+
+              <p className="border-b border-border/60 bg-muted/40 px-4 sm:px-6 py-2 text-xs text-muted-foreground">
+                <strong className="text-foreground">Public demo.</strong> The people, companies, numbers and prices are made up. The scanner on <a href="/reviews" className="underline text-foreground">PR Review</a> is real.
+              </p>
 
               {/* Page Body */}
               <main className="flex-1 p-6 sm:p-8 max-w-7xl w-full mx-auto space-y-6">
@@ -58,7 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 color: 'hsl(var(--foreground))',
                 borderRadius: 'calc(var(--radius) - 2px)',
                 fontSize: '13px',
-                boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.4)',
+                boxShadow: 'var(--clay, 0 10px 25px -5px rgba(0, 0, 0, 0.4))',
               },
             }}
           />

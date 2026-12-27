@@ -1,4 +1,4 @@
-export type ThemeName = 'dark' | 'stripe' | 'amoled' | 'purple' | 'emerald';
+export type ThemeName = 'clay' | 'dark' | 'stripe' | 'amoled' | 'purple' | 'emerald';
 export type AccentColor = 'indigo' | 'cyan' | 'emerald' | 'violet' | 'rose' | 'amber';
 export type DemoPersonaRole = 'student' | 'pro' | 'org' | 'admin';
 
@@ -44,6 +44,26 @@ export interface ReviewRunItem {
   criticalCount?: number;
   highCount?: number;
   medCount?: number;
+}
+
+export interface ScanResult {
+  verdict: 'APPROVED' | 'BLOCKED';
+  reasons: string[];
+  policyName: string;
+  lines: number;
+  durationMs: number;
+  findings: {
+    id: string;
+    severity: 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'LOW' | 'INFO';
+    category: string;
+    ruleId: string | null;
+    title: string;
+    description: string;
+    file: string;
+    line: number;
+    evidence: string | null;
+    recommendation: string | null;
+  }[];
 }
 
 export interface FindingItem {

@@ -71,7 +71,7 @@ export default function AdminAuditPage() {
                   <td className="py-3.5 px-4 font-mono font-bold text-foreground">{log.action}</td>
                   <td className="py-3.5 px-4 font-mono text-text-secondary">{log.resourceType}</td>
                   <td className="py-3.5 px-4 font-mono text-[11px] text-text-muted">
-                    <code className="bg-black/30 px-2 py-1 rounded border border-white/5 truncate max-w-xs block">
+                    <code className="bg-muted px-2 py-1 rounded border border-border truncate max-w-xs block">
                       {JSON.stringify(log.metadata || {})}
                     </code>
                   </td>
